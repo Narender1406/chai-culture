@@ -1,0 +1,227 @@
+/* =========================
+   Design System (Brand Tokens)
+========================= */
+:root {
+  --gold: #c7a14a;
+  --brown-dark: #2f1e12;
+  --brown-light: #4b3322;
+  --cream: #fbf6ed;
+
+  --radius: 12px;
+  --transition: 0.25s ease;
+}
+
+/* =========================
+   Reset & Base
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(180deg, #fffaf2, var(--cream));
+  color: var(--brown-light);
+}
+
+/* =========================
+   Layout (Mobile First)
+========================= */
+.landing {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(199, 161, 74, 0.25);
+  border-radius: var(--radius);
+  padding: 2.2rem 1.8rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+/* =========================
+   Brand Elements
+========================= */
+.logo {
+  width: 105px;
+  margin-bottom: 1.2rem;
+}
+
+.tagline {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  color: var(--brown-dark);
+  margin-bottom: 0.7rem;
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.6rem;
+}
+
+/* =========================
+   Status Badge
+========================= */
+.status {
+  display: inline-block;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.8rem;
+}
+
+/* =========================
+   Email Form
+========================= */
+.email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+
+.email-form input {
+  padding: 0.7rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #d8cfc1;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+}
+
+.email-form input:focus {
+  outline: none;
+  border-color: var(--gold);
+   border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(199, 161, 74, 0.15);
+}
+
+.email-form button {
+  background: linear-gradient(135deg, var(--gold), #b8923b);
+  color: white;
+  border: none;
+  padding: 0.7rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.email-form button:hover {
+    transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(199, 161, 74, 0.35);
+}
+
+/* =========================
+   Social Links
+========================= */
+.social-links a {
+  margin: 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--brown-light);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  color: var(--gold);
+}
+
+/* =========================
+   Tablet & Up
+========================= */
+@media (min-width: 600px) {
+  .email-form {
+    flex-direction: row;
+  }
+
+  .email-form button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(199, 161, 74, 0.25);
+}
+
+  
+}
+/* =========================
+   Success Message
+========================= */
+.success-message {
+  font-size: 0.9rem;
+  color: var(--gold);
+  margin-bottom: 1.8rem;
+  animation: fadeup 0.4s ease-out;
+}
+/* =========================
+   Entry Animations
+========================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeUp 0.6s ease-out;
+}
+
+/* =========================
+   Logo Shine Effect
+========================= */
+.logo {
+  width: 105px;
+  margin-bottom: 1.2rem;
+  transition: all 0.5s ease;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  /* Ensure logo is visible for effect */
+}
+
+.logo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: none;
+}
+
+.logo:hover::after {
+  animation: shine 1s forwards;
+   transform: scale(1.05);
+}
+
+@keyframes shine {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 125%;
+  }
+}
