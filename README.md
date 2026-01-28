@@ -1,3 +1,7 @@
+
+Design choice ->
+> The design uses warm gold, brown, and cream tones to reflect a royal and traditional Indian aesthetic. Clean typography and minimal layout maintain a premium, elegant feel. Subtle hover interactions add polish while keeping the focus on the brand.
+
 <<<<<<< HEAD
 # React + Vite
 
